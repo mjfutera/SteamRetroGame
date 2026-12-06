@@ -11,11 +11,23 @@ const PlayerScene := preload("res://scenes/player3d/player_fp.tscn")
 @export var cell_size := 4.0
 @export var wall_height := 3.0
 @export var wall_thickness := 0.2
+@export_range(0.0, 1.0) var decoration_chance := 0.2
+
+const GRAFFITI_WORDS := ["ZIX", "KAOS", "FLOW", "RATZ", "NEON", "GLTCH", "VIBE", "OXID"]
+const LOREM_LINES := [
+	"Lorem ipsum dolor sit amet",
+	"consectetur adipiscing elit",
+	"sed do eiusmod tempor",
+	"incididunt ut labore",
+	"ut enim ad minim veniam",
+	"quis nostrud exercitation",
+]
 
 var _win_label: Label
 
 
 func _ready() -> void:
+	randomize()
 	_setup_environment()
 	var cells := MazeGenerator.generate(columns, rows)
 	_build_floor()
@@ -121,6 +133,55 @@ func _make_wall(parent: Node3D, pos: Vector3, size: Vector3, material: StandardM
 	shape.size = size
 	collision.shape = shape
 	body.add_child(collision)
+
+	_maybe_decorate_wall(parent, pos, size)
+
+
+func _maybe_decorate_wall(parent: Node3D, center: Vector3, size: Vector3) -> void:
+	if randf() > decoration_chance:
+		return
+
+	# A wall is thin along exactly one horizontal axis; that axis has the two
+	# faces a decoration can sit on.
+	var thin_axis_is_z := size.z < size.x
+	var face_sign := 1.0 if randf() < 0.5 else -1.0
+	var normal: Vector3
+	var offset: Vector3
+	if thin_axis_is_z:
+		normal = Vector3(0, 0, face_sign)
+		offset = Vector3(0, 0, face_sign * (size.z / 2.0 + 0.02))
+	else:
+		normal = Vector3(face_sign, 0, 0)
+		offset = Vector3(face_sign, 0, 0) * (size.x / 2.0 + 0.02)
+
+	var label := Label3D.new()
+	var label_pos := center + offset
+	label_pos.y = wall_height * 0.5 + randf_range(-0.4, 0.4)
+	label.position = label_pos
+	label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	label.double_sided = true
+	label.pixel_size = 0.01
+
+	var is_graffiti := randf() < 0.5
+	if is_graffiti:
+		# Spray-tag style graffiti: short word, bright color, slight tilt.
+		label.text = GRAFFITI_WORDS[randi() % GRAFFITI_WORDS.size()]
+		label.modulate = Color(randf(), randf(), randf()).lightened(0.3)
+		label.font_size = 56
+	else:
+		# Deadpan lorem-ipsum "poster" text.
+		label.text = LOREM_LINES[randi() % LOREM_LINES.size()]
+		label.modulate = Color(0.92, 0.92, 0.88)
+		label.font_size = 26
+
+	# Face the label out of the wall so it reads right-side up from the
+	# corridor (Label3D's readable side is its local +Z, so aim -Z the
+	# other way).
+	label.look_at(label.position - normal, Vector3.UP)
+	if is_graffiti:
+		label.rotate_object_local(Vector3.FORWARD, randf_range(-0.15, 0.15))
+
+	parent.add_child(label)
 
 
 func _make_material(color: Color) -> StandardMaterial3D:
