@@ -22,23 +22,45 @@ Steam Deck, generic controllers).
    we don't use C#). Available free from godotengine.org, or via Steam
    ("Godot Engine").
 2. Open this folder's `project.godot` with the editor.
-3. Press **F5** (or the Play button) to run the current main scene
-   (`scenes/maze/maze_main.tscn`).
+3. Press **F5** (or the Play button). You land on the main menu — click
+   **Graj** to drop into the maze.
 
 ## Current test playgrounds
 
 Two throwaway test levels so far — neither is the real game, both exist to
 prove systems work end-to-end before the real genre/level design starts:
 
-- **`scenes/maze/maze_main.tscn`** (current main scene) — a first-person 3D
-  maze, regenerated with a different layout every run. Walk to the glowing
-  yellow sphere to "win". Built entirely from code at runtime (see
-  `maze_generator.gd` for the recursive-backtracker algorithm and
-  `maze_main.gd` for how it turns that into walls/floor/goal).
+- **`scenes/maze/maze_main.tscn`** (reached via the main menu's "Graj"
+  button) — a first-person 3D maze, regenerated with a different layout
+  every run. Walk to the glowing yellow sphere to "win". Built entirely from
+  code at runtime (see `maze_generator.gd` for the recursive-backtracker
+  algorithm and `maze_main.gd` for how it turns that into walls/floor/goal).
+  Has an **Ustawienia** (Settings) button top-right with a virtual-pad
+  toggle (see below).
 - **`scenes/main.tscn`** — the original 2D top-down test: collect 5 coins,
-  avoid a patrolling enemy. Switch back to it via Project Settings → General
-  → Application → Run → Main Scene, or just open it and hit **F6** (Run
-  Current Scene) instead of F5.
+  avoid a patrolling enemy. Open it directly and hit **F6** (Run Current
+  Scene) instead of F5 — it isn't wired into the menu.
+
+## Menu, settings, and the virtual pad
+
+`scenes/ui/main_menu.tscn` is now the project's main scene: a title and a
+**Graj** button that loads the maze. In the maze, the **Ustawienia** button
+(top-right) opens a small panel with a **Wirtualny pad** checkbox:
+
+- **Off** (default on desktop): keyboard, mouse, and any connected gamepad
+  control the game, same as before.
+- **On** (default automatically on Android/iOS, via `OS.has_feature("mobile")`
+  in `autoload/settings.gd`): two on-screen analog sticks appear
+  (`scenes/ui/virtual_pad.tscn`) — left for movement, right for look. They
+  work with touch *and* mouse drag, so you can test them on PC too, even
+  though they're meant for phones.
+
+The setting is saved to `user://settings.cfg` (via `ConfigFile`), so it
+persists between runs. The virtual sticks don't talk to the player script
+directly — `virtual_joystick.gd` drives the same `move_*`/`look_*` InputMap
+actions everything else uses, via `Input.action_press()`/`action_release()`,
+so the player controller has no idea whether input came from a stick, a pad,
+or a finger.
 
 ## Controls (keyboard + gamepad, both work out of the box)
 
@@ -71,18 +93,24 @@ SteamRetroGame/
 ├── icon.svg                # placeholder project icon — replace with real art
 ├── autoload/
 │   ├── input_bootstrap.gd  # registers keyboard + gamepad bindings
-│   └── game.gd             # score/signals for the 2D coin test
+│   ├── game.gd             # score/signals for the 2D coin test
+│   └── settings.gd         # virtual-pad toggle, saved to user://settings.cfg
 └── scenes/
     ├── main.tscn            # 2D test: player + following camera
     ├── player/              # 2D top-down placeholder (colored square)
     ├── coin/, enemy/, ui/   # 2D test's coins, patrol enemy, HUD
     ├── maze/                # 3D test: procedural maze
-    │   ├── maze_main.tscn   #   current main scene
+    │   ├── maze_main.tscn   #   maze scene (loaded from the menu)
     │   ├── maze_main.gd     #   builds walls/floor/goal/HUD at runtime
     │   └── maze_generator.gd#   recursive-backtracker maze algorithm
-    └── player3d/
-        ├── player_fp.tscn   #   first-person CharacterBody3D
-        └── player_fp.gd     #   mouse + gamepad look, WASD move, jump
+    ├── player3d/
+    │   ├── player_fp.tscn   #   first-person CharacterBody3D
+    │   └── player_fp.gd     #   mouse + gamepad look, WASD move, jump
+    └── ui/
+        ├── main_menu.tscn   #   current main scene: title + "Graj"
+        ├── settings_panel.tscn/.gd  # virtual-pad toggle popup
+        ├── virtual_pad.tscn #   two on-screen sticks (move + look)
+        └── virtual_joystick.tscn/.gd # single stick: touch+mouse -> actions
 ```
 
 `player.gd` currently uses free top-down movement

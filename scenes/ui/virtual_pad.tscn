@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/virtual_joystick.tscn" id="1"]
+
+[node name="VirtualPad" type="CanvasLayer"]
+layer = 5
+
+[node name="MoveStick" parent="." instance=ExtResource("1")]
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -140.0
+offset_right = 140.0
+offset_bottom = -20.0
+
+[node name="LookStick" parent="." instance=ExtResource("1")]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -140.0
+offset_right = -20.0
+offset_bottom = -20.0
+negative_x_action = &"look_left"
+positive_x_action = &"look_right"
+negative_y_action = &"look_up"
+positive_y_action = &"look_down"

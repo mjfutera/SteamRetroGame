@@ -5,6 +5,8 @@ extends Node3D
 
 const MazeGenerator := preload("res://scenes/maze/maze_generator.gd")
 const PlayerScene := preload("res://scenes/player3d/player_fp.tscn")
+const SettingsPanelScene := preload("res://scenes/ui/settings_panel.tscn")
+const VirtualPadScene := preload("res://scenes/ui/virtual_pad.tscn")
 
 @export var columns := 9
 @export var rows := 9
@@ -245,3 +247,22 @@ func _build_hud() -> void:
 	_win_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_win_label.add_theme_font_size_override("font_size", 28)
 	canvas.add_child(_win_label)
+
+	var settings_panel := SettingsPanelScene.instantiate()
+	canvas.add_child(settings_panel)
+
+	var settings_button := Button.new()
+	settings_button.text = "Ustawienia"
+	settings_button.anchor_left = 1.0
+	settings_button.anchor_right = 1.0
+	settings_button.offset_left = -130.0
+	settings_button.offset_right = -10.0
+	settings_button.offset_top = 10.0
+	settings_button.offset_bottom = 34.0
+	settings_button.pressed.connect(settings_panel.open)
+	canvas.add_child(settings_button)
+
+	var virtual_pad := VirtualPadScene.instantiate()
+	virtual_pad.visible = Settings.virtual_pad_enabled
+	Settings.virtual_pad_changed.connect(func(enabled: bool) -> void: virtual_pad.visible = enabled)
+	add_child(virtual_pad)
