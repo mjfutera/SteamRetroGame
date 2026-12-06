@@ -22,24 +22,36 @@ Steam Deck, generic controllers).
    we don't use C#). Available free from godotengine.org, or via Steam
    ("Godot Engine").
 2. Open this folder's `project.godot` with the editor.
-3. Press **F5** (or the Play button) to run `scenes/main.tscn`.
+3. Press **F5** (or the Play button) to run the current main scene
+   (`scenes/maze/maze_main.tscn`).
 
-## Current test playground
+## Current test playgrounds
 
-`scenes/main.tscn` is a tiny throwaway test level, not the real game: move the
-square, collect the 5 yellow coins, avoid the red patrolling enemy (it just
-teleports you back to start, no fail state). It exists to prove movement,
-gamepad input, collisions, and UI scoring all work end-to-end. Delete or
-replace it once the real genre/level design starts.
+Two throwaway test levels so far — neither is the real game, both exist to
+prove systems work end-to-end before the real genre/level design starts:
+
+- **`scenes/maze/maze_main.tscn`** (current main scene) — a first-person 3D
+  maze, regenerated with a different layout every run. Walk to the glowing
+  yellow sphere to "win". Built entirely from code at runtime (see
+  `maze_generator.gd` for the recursive-backtracker algorithm and
+  `maze_main.gd` for how it turns that into walls/floor/goal).
+- **`scenes/main.tscn`** — the original 2D top-down test: collect 5 coins,
+  avoid a patrolling enemy. Switch back to it via Project Settings → General
+  → Application → Run → Main Scene, or just open it and hit **F6** (Run
+  Current Scene) instead of F5.
 
 ## Controls (keyboard + gamepad, both work out of the box)
 
-| Action            | Keyboard      | Gamepad              |
-|--------------------|---------------|-----------------------|
-| Move               | WASD / Arrows | Left stick / D-pad    |
-| `action_primary`   | Space / Z     | A (Xbox) / Cross (PS) |
-| `action_secondary` | X             | B (Xbox) / Circle (PS)|
-| `pause`            | Esc           | Start / Menu button   |
+| Action              | Keyboard          | Gamepad                 |
+|---------------------|-------------------|--------------------------|
+| Move                | WASD / Arrows     | Left stick / D-pad      |
+| Look (3D only)      | Mouse             | Right stick             |
+| `action_primary`    | Space / Z         | A (Xbox) / Cross (PS)   |
+| `action_secondary`  | X                 | B (Xbox) / Circle (PS)  |
+| `pause`             | Esc               | Start / Menu button     |
+
+In the 3D maze, `action_primary` jumps, and `pause` (Esc/Start) toggles mouse
+capture so you can get your cursor back without closing the window.
 
 These bindings are registered at runtime by `autoload/input_bootstrap.gd`
 rather than hand-written into `project.godot`'s Input Map, so they're
@@ -58,12 +70,19 @@ SteamRetroGame/
 │                           #   old Android devices too)
 ├── icon.svg                # placeholder project icon — replace with real art
 ├── autoload/
-│   └── input_bootstrap.gd  # registers keyboard + gamepad bindings
+│   ├── input_bootstrap.gd  # registers keyboard + gamepad bindings
+│   └── game.gd             # score/signals for the 2D coin test
 └── scenes/
-    ├── main.tscn            # entry scene: player + following camera
-    └── player/
-        ├── player.tscn      # CharacterBody2D placeholder (colored square)
-        └── player.gd        # top-down 8-direction movement
+    ├── main.tscn            # 2D test: player + following camera
+    ├── player/              # 2D top-down placeholder (colored square)
+    ├── coin/, enemy/, ui/   # 2D test's coins, patrol enemy, HUD
+    ├── maze/                # 3D test: procedural maze
+    │   ├── maze_main.tscn   #   current main scene
+    │   ├── maze_main.gd     #   builds walls/floor/goal/HUD at runtime
+    │   └── maze_generator.gd#   recursive-backtracker maze algorithm
+    └── player3d/
+        ├── player_fp.tscn   #   first-person CharacterBody3D
+        └── player_fp.gd     #   mouse + gamepad look, WASD move, jump
 ```
 
 `player.gd` currently uses free top-down movement

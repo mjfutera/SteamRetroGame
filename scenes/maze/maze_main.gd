@@ -1,0 +1,186 @@
+extends Node3D
+## Procedurally builds a 3D maze (recursive-backtracker) and drops a
+## first-person player + a glowing goal marker in it. Everything is
+## generated at runtime — no level-design assets needed for this test.
+
+const MazeGenerator := preload("res://scenes/maze/maze_generator.gd")
+const PlayerScene := preload("res://scenes/player3d/player_fp.tscn")
+
+@export var columns := 9
+@export var rows := 9
+@export var cell_size := 4.0
+@export var wall_height := 3.0
+@export var wall_thickness := 0.2
+
+var _win_label: Label
+
+
+func _ready() -> void:
+	_setup_environment()
+	var cells := MazeGenerator.generate(columns, rows)
+	_build_floor()
+	_build_walls(cells)
+	_spawn_player()
+	_spawn_goal()
+	_build_hud()
+
+
+func _setup_environment() -> void:
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-55, -35, 0)
+	sun.shadow_enabled = true
+	add_child(sun)
+
+	var world_env := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	env.sky = Sky.new()
+	env.sky.sky_material = ProceduralSkyMaterial.new()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	world_env.environment = env
+	add_child(world_env)
+
+
+func _build_floor() -> void:
+	var width := columns * cell_size
+	var depth := rows * cell_size
+
+	var body := StaticBody3D.new()
+	body.position = Vector3(width / 2.0, 0.0, depth / 2.0)
+	add_child(body)
+
+	var mesh_instance := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(width, depth)
+	mesh_instance.mesh = plane
+	mesh_instance.material_override = _make_material(Color(0.25, 0.22, 0.2))
+	body.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(width, 0.2, depth)
+	collision.position = Vector3(0, -0.1, 0)
+	collision.shape = shape
+	body.add_child(collision)
+
+
+func _build_walls(cells: Array) -> void:
+	var walls_root := Node3D.new()
+	walls_root.name = "Walls"
+	add_child(walls_root)
+
+	var wall_material := _make_material(Color(0.55, 0.57, 0.6))
+	for y in rows:
+		for x in columns:
+			var cell: Dictionary = cells[y][x]
+			if cell["n"]:
+				_make_wall(
+					walls_root,
+					Vector3((x + 0.5) * cell_size, wall_height / 2.0, y * cell_size),
+					Vector3(cell_size, wall_height, wall_thickness),
+					wall_material
+				)
+			if cell["w"]:
+				_make_wall(
+					walls_root,
+					Vector3(x * cell_size, wall_height / 2.0, (y + 0.5) * cell_size),
+					Vector3(wall_thickness, wall_height, cell_size),
+					wall_material
+				)
+			if x == columns - 1 and cell["e"]:
+				_make_wall(
+					walls_root,
+					Vector3((x + 1) * cell_size, wall_height / 2.0, (y + 0.5) * cell_size),
+					Vector3(wall_thickness, wall_height, cell_size),
+					wall_material
+				)
+			if y == rows - 1 and cell["s"]:
+				_make_wall(
+					walls_root,
+					Vector3((x + 0.5) * cell_size, wall_height / 2.0, (y + 1) * cell_size),
+					Vector3(cell_size, wall_height, wall_thickness),
+					wall_material
+				)
+
+
+func _make_wall(parent: Node3D, pos: Vector3, size: Vector3, material: StandardMaterial3D) -> void:
+	var body := StaticBody3D.new()
+	body.position = pos
+	parent.add_child(body)
+
+	var mesh_instance := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	mesh_instance.mesh = box
+	mesh_instance.material_override = material
+	body.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	collision.shape = shape
+	body.add_child(collision)
+
+
+func _make_material(color: Color) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = 0.85
+	return mat
+
+
+func _spawn_player() -> void:
+	var player := PlayerScene.instantiate()
+	player.position = Vector3(cell_size * 0.5, 0.0, cell_size * 0.5)
+	add_child(player)
+
+
+func _spawn_goal() -> void:
+	var area := Area3D.new()
+	area.position = Vector3((columns - 0.5) * cell_size, 1.0, (rows - 0.5) * cell_size)
+	add_child(area)
+
+	var mesh_instance := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.5
+	sphere.height = 1.0
+	mesh_instance.mesh = sphere
+	var mat := _make_material(Color(1.0, 0.85, 0.2))
+	mat.emission_enabled = true
+	mat.emission = Color(1.0, 0.85, 0.2)
+	mesh_instance.material_override = mat
+	area.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = 0.8
+	collision.shape = shape
+	area.add_child(collision)
+
+	area.body_entered.connect(_on_goal_reached)
+
+
+func _on_goal_reached(body: Node3D) -> void:
+	if body.is_in_group("player") and _win_label:
+		_win_label.visible = true
+
+
+func _build_hud() -> void:
+	var canvas := CanvasLayer.new()
+	add_child(canvas)
+
+	_win_label = Label.new()
+	_win_label.text = "Dotarles do celu! :)"
+	_win_label.visible = false
+	_win_label.anchor_left = 0.5
+	_win_label.anchor_right = 0.5
+	_win_label.anchor_top = 0.5
+	_win_label.anchor_bottom = 0.5
+	_win_label.offset_left = -120
+	_win_label.offset_right = 120
+	_win_label.offset_top = -20
+	_win_label.offset_bottom = 20
+	_win_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_win_label.add_theme_font_size_override("font_size", 28)
+	canvas.add_child(_win_label)

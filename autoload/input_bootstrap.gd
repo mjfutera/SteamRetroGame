@@ -41,6 +41,28 @@ const BINDINGS := {
 		"joy_buttons": [JOY_BUTTON_START],
 		"joy_axis": [],
 	},
+	# Right-stick look for 3D scenes. Keyboard+mouse players look via raw
+	# mouse motion instead, so these have no key bindings.
+	"look_left": {
+		"keys": [],
+		"joy_buttons": [],
+		"joy_axis": [[JOY_AXIS_RIGHT_X, -1.0]],
+	},
+	"look_right": {
+		"keys": [],
+		"joy_buttons": [],
+		"joy_axis": [[JOY_AXIS_RIGHT_X, 1.0]],
+	},
+	"look_up": {
+		"keys": [],
+		"joy_buttons": [],
+		"joy_axis": [[JOY_AXIS_RIGHT_Y, -1.0]],
+	},
+	"look_down": {
+		"keys": [],
+		"joy_buttons": [],
+		"joy_axis": [[JOY_AXIS_RIGHT_Y, 1.0]],
+	},
 }
 
 
