@@ -1,0 +1,11 @@
+[
+{"id": "koszykowka", "name": "Koszykówka", "desc": "Rzuty, przechwyty i bloki pod dwoma koszami.", "icon": "icons/koszykowka.webp", "cat": "Sport", "modes": ["1v1", "1vAI"], "status": "ready"},
+{"id": "siatkowka", "name": "Siatkówka", "desc": "Odbijanie nad siatką, punkt za każdy upadek piłki.", "icon": "icons/siatkowka.webp", "cat": "Sport", "modes": ["1v1", "1vAI"], "status": "ready"},
+{"id": "plywanie", "name": "Pływanie", "desc": "Wyścig na basenie – kto pierwszy dotknie ściany.", "icon": "icons/plywanie.webp", "cat": "Wyścigi", "modes": ["1v1", "1vAI"], "status": "soon"},
+{"id": "wyscigowka", "name": "Mini wyścigówka", "desc": "Gokarty na podwórku, zakręty i poślizgi.", "icon": "icons/wyscigowka.webp", "cat": "Wyścigi", "modes": ["1v1", "1vAI"], "status": "soon"},
+{"id": "wspinaczka", "name": "Wspinaczka po boxach", "desc": "Kto szybciej wdrapie się na chwiejną wieżę ze skrzynek.", "icon": "icons/wspinaczka.webp", "cat": "Zręczność", "modes": ["1v1", "1vAI"], "status": "soon"},
+{"id": "boks", "name": "Boks", "desc": "Rękawice w górę – trzy rundy na podwórkowym ringu.", "icon": "icons/boks.webp", "cat": "Walka", "modes": ["1v1", "1vAI"], "status": "soon"},
+{"id": "chowany", "name": "Zabawa w chowanego", "desc": "Jeden szuka, drugi się chowa. Patyk czeka.", "icon": "icons/chowany.webp", "cat": "Zręczność", "modes": ["1v1", "1vAI"], "status": "soon"},
+{"id": "szachy", "name": "Szachy", "desc": "Klasyczne szachy – do czasu, aż ktoś przegra hetmana.", "icon": "icons/szachy.webp", "cat": "Planszowe", "modes": ["1v1", "1vAI"], "status": "soon"},
+{"id": "warcaby", "name": "Warcaby", "desc": "Bicie pionków, damki i bardzo nerwowe wielokrotne bicia.", "icon": "icons/warcaby.webp", "cat": "Planszowe", "modes": ["1v1", "1vAI"], "status": "soon"}
+]

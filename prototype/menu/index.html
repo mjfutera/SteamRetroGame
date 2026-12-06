@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu gry – Rudy i Kuba</title>
+<style>
+/* VOICE: wesoły ekran tytułowy kreskówki z lat 30., do gry na Steam Decku i telefonie
+   IDEA: plansza tytułowa w kinie – kurtyny, promienie, wszystko lekko tańczy w rytm
+   PICTURE: wygenerowane tło z kurtynami i podwórkiem, na nim kartonowe tabliczki menu
+   COLOUR and TYPE: kremowe tabliczki, czarny tusz, czerwień kurtyn; Luckiest Guy + Fredoka
+   LAYOUT: jeden ekran naraz, środek wolny na tabliczki, siatka gier z danych (games.json) */
+:root{color-scheme:light;--ink:#14100c;--paper:#fffaf0;--red:#d4372a;--gold:#f2c230;--teal:#1fa59b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2a1a12;color:var(--ink);font:16px/1.45 "Fredoka",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Luckiest+Guy&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+.stage{position:fixed;inset:0;overflow:hidden;background:#c8321f}
+.bg{position:absolute;inset:-3%;background:url(menu_bg.webp) center/cover no-repeat;animation:breathe 1s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.012)}}
+.grain{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(40,15,5,.45));animation:flick .18s steps(2) infinite;z-index:5}
+@keyframes flick{0%{opacity:.8}100%{opacity:1}}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(14px,3vh) max(14px,4vw) max(14px,10vh);z-index:2}
+@media (max-width:600px){.screen{padding-top:68px;justify-content:flex-start}}
+.card .tx{display:flex;flex-direction:column;gap:4px}
+.screen.on{display:flex;animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.plate{background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:clamp(14px,2.5vw,26px)}
+h1,h2{font-family:"Luckiest Guy","Fredoka",sans-serif;font-weight:400;letter-spacing:.02em;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(26px,4.4vw,42px);color:var(--paper);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);margin-bottom:clamp(10px,2vh,18px);text-align:center}
+.btn{font:600 clamp(17px,2.3vw,22px) "Fredoka",sans-serif;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 22px;min-height:52px;cursor:pointer;transition:transform .08s,box-shadow .08s,background .12s}
+.btn:hover,.btn:focus-visible{background:var(--gold);outline:none;transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.main{background:var(--red);color:var(--paper);font-size:clamp(22px,3vw,30px)}
+.btn.main:hover,.btn.main:focus-visible{background:#ef4b3c}
+.btn[aria-pressed=true]{background:var(--teal);color:var(--paper)}
+.back{position:fixed;left:max(12px,2vw);top:max(12px,2vh);z-index:3;font-size:17px;padding:6px 16px;min-height:44px}
+.hint{position:absolute;bottom:max(8px,1.5vh);left:0;right:0;text-align:center;color:var(--paper);font-size:13px;text-shadow:1px 1px 0 var(--ink);z-index:3;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);z-index:6;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="stage" id="stage">
+  <div class="bg"></div>
+
+  <style>
+  .logo{position:relative;text-align:center;margin-bottom:clamp(12px,3vh,30px)}
+  .logo h1{font-size:clamp(40px,7vw,80px);color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);transform:rotate(-3deg);animation:wob 1s ease-in-out infinite alternate}
+  .logo h1 span{display:block;font-size:.55em;color:var(--paper)}
+  @keyframes wob{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(-2deg) scale(1.03)}}
+  .logo img{position:absolute;bottom:-6%;height:clamp(70px,15vw,170px);animation:bob .5s ease-in-out infinite alternate}
+  .logo .hr{left:0;transform:translateX(-92%)}.logo .hk{right:0;transform:translateX(92%) scaleX(-1);animation-delay:.25s}
+  @keyframes bob{from{translate:0 0}to{translate:0 -8px}}
+  .menu{display:grid;gap:clamp(10px,1.8vh,16px);width:min(360px,80vw)}
+  .work{font-size:12px;color:var(--paper);margin-top:12px;text-shadow:1px 1px 0 var(--ink)}
+  @media (max-width:600px){.logo .hr{left:-6%;bottom:-40%;transform:none}.logo .hk{right:-4%;bottom:-40%;transform:scaleX(-1)}}
+  </style>
+  <section class="screen on" id="s-title" aria-label="Ekran tytułowy">
+    <div class="logo">
+      <img class="hr" src="rudy_head.webp" alt="">
+      <h1><span>Rudy i Kuba</span>Podwórkowe Igrzyska</h1>
+      <img class="hk" src="kuba_head.webp" alt="">
+    </div>
+    <div class="menu">
+      <button class="btn main" data-go="games">Graj</button>
+      <button class="btn" data-act="random">Losowa gra</button>
+      <button class="btn" data-go="settings">Ustawienia</button>
+      <button class="btn" data-act="quit">Wyjdź</button>
+    </div>
+    <p class="work">Tytuł roboczy</p>
+  </section>
+
+  <style>
+  .pick{width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+  .chips .btn{font-size:16px;min-height:44px;padding:4px 14px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,42vw),1fr));gap:clamp(10px,1.6vw,18px);overflow-y:auto;padding:6px 10px 14px 6px;scroll-snap-type:y proximity;min-height:0}
+  .card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 10px 14px;scroll-snap-align:start;font:inherit}
+  .card .ic{width:min(130px,78%);height:min(130px,22vh);display:grid;place-items:center;flex:none}
+  .card .ic img{max-width:100%;max-height:100%;object-fit:contain;animation:bob .5s ease-in-out infinite alternate;animation-play-state:paused}
+  .card:hover .ic img,.card:focus-visible .ic img{animation-play-state:running}
+  .card .ic b{width:72%;aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);background:var(--gold);display:grid;place-items:center;font:400 clamp(32px,5vw,48px) "Luckiest Guy",sans-serif}
+  .card .nm{font-weight:600;font-size:clamp(16px,1.9vw,20px);line-height:1.15}
+  .card .ds{font-size:13px;line-height:1.3;font-weight:400;opacity:.8}
+  .card .tag{position:absolute;top:-10px;right:-8px;background:var(--red);color:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;transform:rotate(6deg)}
+  @media (max-width:600px){.grid{grid-template-columns:1fr}.card{flex-direction:row;text-align:left;gap:12px;padding:10px 12px;min-height:100px;flex:none}.card .ic{width:76px;height:76px}.card .tx{display:flex;flex-direction:column;gap:2px}}
+  .count{color:var(--paper);text-align:center;font-size:14px;margin-top:6px;text-shadow:1px 1px 0 var(--ink)}
+  </style>
+  <section class="screen" id="s-games" aria-label="Wybór gry">
+    <button class="btn back" data-back>‹ Wstecz</button>
+    <div class="pick">
+      <h2>Wybierz grę</h2>
+      <div class="chips" id="chips" role="group" aria-label="Kategorie"></div>
+      <div class="grid" id="grid"></div>
+      <p class="count" id="count"></p>
+    </div>
+  </section>
+
+  <style>
+  .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);width:min(860px,100%)}
+  .mode{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .mode .vs{display:flex;align-items:center;gap:6px;height:clamp(60px,11vw,110px)}
+  .mode .vs img{height:100%}.mode .vs .fl{transform:scaleX(-1)}
+  .mode .vs span{font:400 clamp(22px,3.4vw,34px) "Luckiest Guy",sans-serif}
+  .mode .cpu{height:80%;aspect-ratio:1;border-radius:14px;border:4px solid var(--ink);background:#9fb3c8;display:grid;place-items:center;font:400 clamp(16px,2.4vw,24px) "Luckiest Guy",sans-serif}
+  .mode h3{margin:0;font-size:clamp(20px,2.6vw,26px)}
+  .mode p{margin:0;font-size:14px;opacity:.8}
+  .opts{width:min(860px,100%);margin-top:clamp(10px,2vh,18px);display:grid;gap:10px}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center}
+  .row .lb{font-weight:600;margin-right:4px}
+  .row .btn{font-size:16px;min-height:44px;padding:4px 14px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+  .gamehdr{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:10px}
+  .gamehdr img{height:clamp(44px,7vw,70px)}
+  .gamehdr h2{margin:0}
+  @media (max-width:600px){.modes{grid-template-columns:1fr}}
+  </style>
+  <section class="screen" id="s-mode" aria-label="Tryb gry">
+    <button class="btn back" data-back>‹ Wstecz</button>
+    <div class="gamehdr"><img id="mIcon" alt=""><h2 id="mName">Gra</h2></div>
+    <div class="modes">
+      <button class="btn plate mode" data-mode="1v1">
+        <div class="vs"><img src="rudy_head.webp" alt=""><span>vs</span><img class="fl" src="kuba_head.webp" alt=""></div>
+        <h3>1 na 1</h3><p>Dwóch graczy przy jednym ekranie – klawiatura albo dwa pady.</p>
+      </button>
+      <button class="btn plate mode" data-mode="1vAI">
+        <div class="vs"><img src="rudy_head.webp" alt="" id="aiMe"><span>vs</span><div class="cpu">CPU</div></div>
+        <h3>1 na komputer</h3><p>Grasz sam przeciwko postaci sterowanej przez komputer.</p>
+      </button>
+    </div>
+    <div class="opts plate" id="opts" hidden>
+      <div class="row" id="rowChar"><span class="lb">Grasz jako:</span><button class="btn" data-ch="Rudy">Rudy</button><button class="btn" data-ch="Kuba">Kuba</button></div>
+      <div class="row" id="rowLvl"><span class="lb">Poziom komputera:</span><button class="btn" data-lv="łatwy">Łatwy</button><button class="btn" data-lv="średni">Średni</button><button class="btn" data-lv="trudny">Trudny</button></div>
+      <div class="row"><span class="lb">Długość meczu:</span><button class="btn" data-len="krótki">Krótki</button><button class="btn" data-len="średni">Średni</button><button class="btn" data-len="długi">Długi</button></div>
+      <div class="row"><button class="btn main" id="start">Start!</button></div>
+    </div>
+  </section>
+
+  <style>
+  .ready{width:min(560px,100%);text-align:center;display:grid;gap:10px;justify-items:center}
+  .ready img{height:clamp(80px,14vw,140px);animation:bob .5s ease-in-out infinite alternate}
+  .ready dl{display:grid;grid-template-columns:auto auto;gap:4px 14px;margin:0;text-align:left}
+  .ready dt{font-weight:600}.ready dd{margin:0}
+  .ready .note{font-size:14px;opacity:.8;margin:0}
+  </style>
+  <section class="screen" id="s-ready" aria-label="Start gry">
+    <button class="btn back" data-back>‹ Wstecz</button>
+    <h2 id="rTitle">Gotowi?</h2>
+    <div class="ready plate">
+      <img id="rIcon" alt="">
+      <dl id="rList"></dl>
+      <p class="note" id="rNote"></p>
+      <a class="btn main" id="rProto" href="https://claude.ai/artifact/GcTgiXHJygyYgfvSruyMYA" target="_blank" rel="noopener">Zobacz prototyp</a>
+    </div>
+  </section>
+
+  <style>
+  .set{width:min(720px,100%);max-height:100%;overflow-y:auto;display:grid;gap:14px}
+  .set .row{justify-content:space-between}
+  .set input[type=range]{width:min(260px,50vw);accent-color:var(--red);height:28px}
+  .set table{width:100%;border-collapse:collapse;font-size:14px}
+  .set th,.set td{border-top:2px solid var(--ink);padding:6px 4px;text-align:left}
+  .set h3{margin:4px 0 0;font-size:18px}
+  </style>
+  <section class="screen" id="s-settings" aria-label="Ustawienia">
+    <button class="btn back" data-back>‹ Wstecz</button>
+    <h2>Ustawienia</h2>
+    <div class="set plate">
+      <div class="row"><label class="lb" for="vMusic">Muzyka</label><input type="range" id="vMusic" min="0" max="100" data-set="music"></div>
+      <div class="row"><label class="lb" for="vSfx">Efekty dźwiękowe</label><input type="range" id="vSfx" min="0" max="100" data-set="sfx"></div>
+      <div class="row"><span class="lb">Język</span><span><button class="btn" data-opt="lang" data-v="pl">PL</button> <button class="btn" data-opt="lang" data-v="en">EN</button> <button class="btn" data-opt="lang" data-v="nl">NL</button></span></div>
+      <div class="row"><span class="lb">Zaczepki i memy</span><span><button class="btn" data-opt="pranks" data-v="on">Włączone</button> <button class="btn" data-opt="pranks" data-v="off">Wyłączone</button></span></div>
+      <div class="row"><span class="lb">Animacja „na dwójkach”</span><span><button class="btn" data-opt="twos" data-v="on">Tak</button> <button class="btn" data-opt="twos" data-v="off">Nie</button></span></div>
+      <div class="row"><span class="lb">Wibracje pada</span><span><button class="btn" data-opt="rumble" data-v="on">Tak</button> <button class="btn" data-opt="rumble" data-v="off">Nie</button></span></div>
+      <h3>Sterowanie</h3>
+      <table><thead><tr><th>Akcja</th><th>Gracz 1</th><th>Gracz 2</th><th>Pad</th></tr></thead>
+        <tbody><tr><td>Ruch</td><td>A / D</td><td>← / →</td><td>lewa gałka</td></tr>
+        <tr><td>Skok / odbicie</td><td>W</td><td>↑</td><td>A</td></tr>
+        <tr><td>Akcja (rzut, cios)</td><td>Spacja</td><td>Enter</td><td>X</td></tr>
+        <tr><td>Menu / wstecz</td><td colspan="2">Esc</td><td>B / Start</td></tr></tbody></table>
+      <div class="row"><button class="btn" id="resetSet">Przywróć domyślne</button></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <p class="hint">Strzałki / pad – wybór · Enter / A – zatwierdź · Esc / B – wstecz</p>
+  <div class="grain"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let games=[],cat='Wszystkie',pick=null;
+const sel={mode:null,char:'Rudy',lvl:'średni',len:'średni'};
+const DEF={music:70,sfx:80,lang:'pl',pranks:'on',twos:'off',rumble:'on'};
+let set={...DEF};try{set={...DEF,...JSON.parse(localStorage.getItem('pi_settings')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('pi_settings',JSON.stringify(set))}catch(e){}};
+const toastEl=$('#toast');let tT;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+
+const stack=['title'];
+function show(id,push=true){
+  if(push&&stack[stack.length-1]!==id)stack.push(id);
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  requestAnimationFrame(()=>{const f=$('#s-'+id+' [data-first]')||$$('#s-'+id+' button:not([data-back]),#s-'+id+' a.btn').find(visible);f&&f.focus({preventScroll:false})});
+}
+function back(){if(stack.length>1){stack.pop();show(stack[stack.length-1],false)}}
+const visible=el=>el.offsetParent!==null;
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$$('[data-back]').forEach(b=>b.addEventListener('click',back));
+
+/* ---------- games from data ---------- */
+function iconHtml(g){return g.icon?`<img src="${esc(g.icon)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'${esc(g.name[0])}'}))">`:`<b>${esc(g.name[0])}</b>`}
+function renderChips(){
+  const cats=['Wszystkie',...new Set(games.map(g=>g.cat||'Inne'))];
+  $('#chips').innerHTML=cats.map(c=>`<button class="btn" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+  $$('[data-cat]').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;renderChips();renderGrid();b.focus()}));
+}
+function renderGrid(){
+  const list=games.filter(g=>cat==='Wszystkie'||(g.cat||'Inne')===cat);
+  $('#grid').innerHTML=list.map(g=>`<button class="btn plate card" data-game="${esc(g.id)}">${g.status!=='ready'?'<span class="tag">Wkrótce</span>':''}<span class="ic">${iconHtml(g)}</span><span class="tx"><span class="nm">${esc(g.name)}</span><span class="ds">${esc(g.desc||'')}</span></span></button>`).join('');
+  $$('[data-game]').forEach(b=>b.addEventListener('click',()=>openGame(b.dataset.game)));
+  const ready=games.filter(g=>g.status==='ready').length;
+  $('#count').textContent=`Gier: ${games.length} · gotowe: ${ready} · w budowie: ${games.length-ready}`;
+}
+function openGame(id){
+  pick=games.find(g=>g.id===id);if(!pick)return;
+  $('#mName').textContent=pick.name;const ic=$('#mIcon');ic.src=pick.icon||'';ic.hidden=!pick.icon;
+  $$('[data-mode]').forEach(b=>{const ok=(pick.modes||['1v1','1vAI']).includes(b.dataset.mode);b.disabled=!ok;b.style.opacity=ok?1:.45});
+  sel.mode=null;$('#opts').hidden=true;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  show('mode');
+}
+function chooseMode(m){
+  sel.mode=m;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  $('#opts').hidden=false;$('#rowChar').hidden=$('#rowLvl').hidden=m!=='1vAI';
+  marks();($('#opts .btn:not([hidden])')||$('#start')).focus();
+}
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>chooseMode(b.dataset.mode)));
+function marks(){
+  $$('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===sel.char));
+  $$('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===sel.lvl));
+  $$('[data-len]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.len===sel.len));
+  $('#aiMe').src=sel.char==='Rudy'?'rudy_head.webp':'kuba_head.webp';
+}
+$$('[data-ch]').forEach(b=>b.addEventListener('click',()=>{sel.char=b.dataset.ch;marks()}));
+$$('[data-lv]').forEach(b=>b.addEventListener('click',()=>{sel.lvl=b.dataset.lv;marks()}));
+$$('[data-len]').forEach(b=>b.addEventListener('click',()=>{sel.len=b.dataset.len;marks()}));
+$('#start').addEventListener('click',()=>{
+  const g=pick,rows=[['Gra',g.name],['Tryb',sel.mode==='1v1'?'1 na 1 (Rudy vs Kuba)':'1 na komputer'],...(sel.mode==='1vAI'?[['Twoja postać',sel.char],['Komputer',`${sel.char==='Rudy'?'Kuba':'Rudy'}, poziom ${sel.lvl}`]]:[]),['Długość meczu',sel.len]];
+  $('#rList').innerHTML=rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  const ic=$('#rIcon');ic.src=g.icon||'';ic.hidden=!g.icon;
+  const ready=g.status==='ready';
+  $('#rTitle').textContent=ready?'Gotowi? Start!':'Ta gra jest w budowie';
+  $('#rNote').textContent=ready?'Tu wystartuje mecz. Na razie możesz obejrzeć działający prototyp tej gry.':'Mechanika tej gry jeszcze nie powstała – menu jest już na nią gotowe.';
+  $('#rProto').hidden=!ready;
+  show('ready');
+});
+$$('[data-act=random]').forEach(b=>b.addEventListener('click',()=>{if(!games.length)return;const g=games[Math.floor(Math.random()*games.length)];toast('Wylosowano: '+g.name);openGame(g.id)}));
+$$('[data-act=quit]').forEach(b=>b.addEventListener('click',()=>toast('W wersji na Steam ten przycisk zamknie grę.')));
+
+/* ---------- settings ---------- */
+function paintSet(){
+  $('#vMusic').value=set.music;$('#vSfx').value=set.sfx;
+  $$('[data-opt]').forEach(b=>b.setAttribute('aria-pressed',set[b.dataset.opt]===b.dataset.v));
+}
+$$('[data-set]').forEach(i=>i.addEventListener('input',()=>{set[i.dataset.set]=+i.value;save()}));
+$$('[data-opt]').forEach(b=>b.addEventListener('click',()=>{set[b.dataset.opt]=b.dataset.v;save();paintSet()}));
+$('#resetSet').addEventListener('click',()=>{set={...DEF};save();paintSet();toast('Przywrócono ustawienia domyślne')});
+paintSet();marks();
+
+/* ---------- keyboard + gamepad navigation ---------- */
+function focusables(){const scr=$('.screen.on');return scr?[...scr.querySelectorAll('button:not([disabled]),a.btn,input')].filter(visible).filter(e=>!e.closest('[hidden]')):[]}
+function move(dx,dy){
+  const els=focusables();if(!els.length)return;const cur=document.activeElement;
+  if(!els.includes(cur)){els[0].focus();return}
+  if(cur.type==='range'&&dx){cur.value=+cur.value+dx*5;cur.dispatchEvent(new Event('input'));return}
+  const a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best=null,bs=1e9;
+  for(const e of els){if(e===cur)continue;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,ddx=x-ax,ddy=y-ay;
+    if(dx&&Math.sign(ddx)!==dx||dy&&Math.sign(ddy)!==dy)continue;
+    const main=dx?Math.abs(ddx):Math.abs(ddy),side=dx?Math.abs(ddy):Math.abs(ddx),sc=main+side*2.2;if(sc<bs){bs=sc;best=e}}
+  if(best){best.focus();best.scrollIntoView({block:'nearest'})}
+}
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(k==='ArrowLeft'){move(-1,0);e.preventDefault()}else if(k==='ArrowRight'){move(1,0);e.preventDefault()}
+  else if(k==='ArrowUp'){move(0,-1);e.preventDefault()}else if(k==='ArrowDown'){move(0,1);e.preventDefault()}
+  else if(k==='Escape'||k==='Backspace'&&document.activeElement.tagName!=='INPUT'){back();e.preventDefault()}
+});
+let prev={},rep=0;
+function pad(t){
+  let gp=null;try{gp=[...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean)}catch(e){}
+  if(gp){const b=i=>gp.buttons[i]&&gp.buttons[i].pressed,ax=gp.axes||[];
+    const dir={l:b(14)||ax[0]<-.5,r:b(15)||ax[0]>.5,u:b(12)||ax[1]<-.5,d:b(13)||ax[1]>.5,a:b(0),bk:b(1)||b(9)};
+    const fire=k=>dir[k]&&(!prev[k]||t>rep);
+    if(fire('l')){move(-1,0);rep=t+220}else if(fire('r')){move(1,0);rep=t+220}else if(fire('u')){move(0,-1);rep=t+220}else if(fire('d')){move(0,1);rep=t+220}
+    if(dir.a&&!prev.a)document.activeElement&&document.activeElement.click();
+    if(dir.bk&&!prev.bk)back();
+    prev=dir}
+  requestAnimationFrame(pad);
+}
+requestAnimationFrame(pad);
+
+/* ---------- load the game list ---------- */
+fetch('games.json').then(r=>r.json()).then(list=>{games=Array.isArray(list)?list:[];renderChips();renderGrid()})
+  .catch(()=>{$('#grid').innerHTML='<p class="plate">Nie udało się wczytać listy gier (games.json).</p>'});
+show('title',false);
+}
+</script>
+</body>
+</html>
