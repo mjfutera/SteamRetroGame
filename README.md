@@ -7,6 +7,27 @@ Styl graficzny: kreskówki *rubber hose* z lat 30., z oryginalnymi postaciami.
 > Poprzednia testowa gra w Godocie (labirynt) została usunięta z tej gałęzi.
 > Jest dostępna w historii gita (commit `95df543`).
 
+## Projekt Godota
+
+Realny projekt Godot 4.7 (`project.godot`, wersja gry `1.0.0`) z menu jako
+scena startową (`scenes/menu/Menu.tscn`, zawsze odpalana pierwsza). Menu jest
+w pełni grywalne padem/klawiaturą (wybór gry z `data/games.json`, tryb 1v1/1vAI,
+ustawienia), animowane (bujające się głowy, logo, tło) i zlokalizowane:
+domyślny język **angielski**, do wyboru polski, niemiecki, holenderski,
+francuski, hiszpański, włoski, portugalski (tłumaczenia w `translations/ui.csv`;
+dane gier w `games.json` są wciąż tylko po polsku — lokalizacja treści gier to
+osobne zadanie na później). Wybrana gra ląduje na razie na ekranie-placeholderze
+(`scenes/match/Match.tscn`) — realny port `prototype/boisko/` jeszcze nie powstał.
+
+Dodane wtyczki/integracje:
+- **`addons/godot-sqlite`** — GDExtension (SQLite), gotowe do użycia w skryptach
+  jako klasa `SQLite`, przyda się do zapisów/statystyk.
+- **`autoload/store.gd` (`Store`)** — cienka otoczka na Steamworks
+  (`submit_score()`, `grant_item()`, `buy()`), na razie same no-opy z logiem.
+  Prawdziwe GodotSteam wymaga własnego builda silnika (nie jest zwykłą
+  wtyczką GDExtension) + zarejestrowanego Steam App ID — nie da się tego
+  dokończyć bez tych dwóch rzeczy od użytkownika.
+
 ## Co jest w repozytorium
 
 | Folder | Zawartość |

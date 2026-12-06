@@ -1,0 +1,61 @@
+keys,pl,de,nl,fr,es,it,pt
+Playground Games,Podwórkowe Igrzyska,Spielplatz-Spiele,Speelplaatsspellen,Jeux de Cour de Récré,Juegos del Patio,Giochi del Cortile,Jogos do Pátio
+Play,Graj,Spielen,Spelen,Jouer,Jugar,Gioca,Jogar
+Random Game,Losowa gra,Zufälliges Spiel,Willekeurig spel,Jeu aléatoire,Juego aleatorio,Gioco casuale,Jogo aleatório
+Settings,Ustawienia,Einstellungen,Instellingen,Paramètres,Ajustes,Impostazioni,Configurações
+Quit,Wyjdź,Beenden,Afsluiten,Quitter,Salir,Esci,Sair
+Choose a Game,Wybierz grę,Spiel auswählen,Kies een spel,Choisir un jeu,Elige un juego,Scegli un gioco,Escolher um jogo
+All,Wszystkie,Alle,Alle,Tous,Todos,Tutti,Todos
+(coming soon),(wkrótce),(bald),(binnenkort),(bientôt),(próximamente),(presto),(em breve)
+Games: %d · ready: %d · in progress: %d,Gier: %d · gotowe: %d · w budowie: %d,Spiele: %d · fertig: %d · in Arbeit: %d,Spellen: %d · klaar: %d · in ontwikkeling: %d,Jeux : %d · prêts : %d · en cours : %d,Juegos: %d · listos: %d · en progreso: %d,Giochi: %d · pronti: %d · in lavorazione: %d,Jogos: %d · prontos: %d · em construção: %d
+Page %d of %d,Strona %d z %d,Seite %d von %d,Pagina %d van %d,Page %d sur %d,Página %d de %d,Pagina %d di %d,Página %d de %d
+‹ Back,‹ Wstecz,‹ Zurück,‹ Terug,‹ Retour,‹ Atrás,‹ Indietro,‹ Voltar
+1 vs 1,1 na 1,1 gegen 1,1 tegen 1,1 contre 1,1 contra 1,1 contro 1,1 contra 1
+Two players on one screen.,Dwóch graczy przy jednym ekranie.,Zwei Spieler an einem Bildschirm.,Twee spelers op één scherm.,Deux joueurs sur un seul écran.,Dos jugadores en una pantalla.,Due giocatori su uno schermo.,Dois jogadores em uma tela.
+1 vs Computer,1 na komputer,1 gegen Computer,1 tegen computer,1 contre ordinateur,1 contra la computadora,1 contro il computer,1 contra o computador
+You play alone against the computer.,Grasz przeciwko komputerowi.,Du spielst gegen den Computer.,Je speelt tegen de computer.,Vous jouez contre l'ordinateur.,Juegas contra la computadora.,Giochi contro il computer.,Você joga contra o computador.
+Playing as:,Grasz jako:,Du spielst als:,Je speelt als:,Vous jouez en tant que :,Juegas como:,Giochi come:,Você joga como:
+Computer level:,Poziom komputera:,Computerstufe:,Computerniveau:,Niveau de l'ordinateur :,Nivel de la computadora:,Livello del computer:,Nível do computador:
+Easy,łatwy,Leicht,Makkelijk,Facile,Fácil,Facile,Fácil
+Medium,średni,Mittel,Gemiddeld,Moyen,Medio,Medio,Médio
+Hard,trudny,Schwer,Moeilijk,Difficile,Difícil,Difficile,Difícil
+Match length:,Długość meczu:,Spiellänge:,Wedstrijdduur:,Durée du match :,Duración del partido:,Durata della partita:,Duração da partida:
+Short,krótki,Kurz,Kort,Court,Corto,Corta,Curta
+Long,długi,Lang,Lang,Long,Largo,Lunga,Longa
+Start!,Start!,Start!,Start!,Démarrer !,¡Empezar!,Inizia!,Começar!
+Ready? Start!,Gotowi? Start!,Bereit? Los!,Klaar? Start!,Prêts ? Allez !,¿Listos? ¡Empezamos!,Pronti? Si parte!,Prontos? Começar!
+This game is still in progress,Ta gra jest w budowie,Dieses Spiel ist noch in Arbeit,Dit spel is nog in ontwikkeling,Ce jeu est encore en cours de développement,Este juego todavía está en desarrollo,Questo gioco è ancora in lavorazione,Este jogo ainda está em construção
+The match will start here.,Tu wystartuje mecz.,Hier beginnt das Spiel.,Hier begint de wedstrijd.,Le match commencera ici.,El partido comenzará aquí.,La partita inizierà qui.,A partida vai começar aqui.
+This game's mechanics don't exist yet — the menu is already ready for it.,Mechanika tej gry jeszcze nie powstała – menu jest już na nią gotowe.,Die Spielmechanik existiert noch nicht – das Menü ist aber schon bereit dafür.,De spelmechanica bestaat nog niet – het menu is er al wel klaar voor.,La mécanique de ce jeu n'existe pas encore — le menu est déjà prêt pour elle.,"La mecánica de este juego todavía no existe, pero el menú ya está listo para ella.","La meccanica di questo gioco non esiste ancora, ma il menu è già pronto per essa.",A mecânica deste jogo ainda não existe — o menu já está pronto para ela.
+Start Match,Zacznij mecz,Spiel starten,Wedstrijd starten,Commencer le match,Empezar partido,Inizia partita,Começar partida
+Game,Gra,Spiel,Spel,Jeu,Juego,Gioco,Jogo
+Mode,Tryb,Modus,Modus,Mode,Modo,Modalità,Modo
+Your Character,Twoja postać,Deine Figur,Jouw personage,Votre personnage,Tu personaje,Il tuo personaggio,Seu personagem
+Computer,Komputer,Computer,Computer,Ordinateur,Computadora,Computer,Computador
+Match Length,Długość meczu,Spiellänge,Wedstrijdduur,Durée du match,Duración del partido,Durata della partita,Duração da partida
+1 vs 1 (Rudy vs Kuba),1 na 1 (Rudy vs Kuba),1 gegen 1 (Rudy gegen Kuba),1 tegen 1 (Rudy tegen Kuba),1 contre 1 (Rudy contre Kuba),1 contra 1 (Rudy contra Kuba),1 contro 1 (Rudy contro Kuba),1 contra 1 (Rudy contra Kuba)
+"%s, level %s","%s, poziom %s","%s, Stufe %s","%s, niveau %s","%s, niveau %s","%s, nivel %s","%s, livello %s","%s, nível %s"
+Music,Muzyka,Musik,Muziek,Musique,Música,Musica,Música
+Sound Effects,Efekty dźwiękowe,Soundeffekte,Geluidseffecten,Effets sonores,Efectos de sonido,Effetti sonori,Efeitos sonoros
+Language,Język,Sprache,Taal,Langue,Idioma,Lingua,Idioma
+Pranks & Memes,Zaczepki i memy,Streiche & Memes,Plagerijen & memes,Blagues et mèmes,Bromas y memes,Scherzi e meme,Pegadinhas e memes
+On,Włączone,Ein,Aan,Activé,Activado,Attivo,Ativado
+Off,Wyłączone,Aus,Uit,Désactivé,Desactivado,Disattivo,Desativado
+Animate on Twos,Animacja „na dwójkach”,Animation „auf Zweien“,Animatie „op tweeën”,Animation « sur deux images »,"Animación ""a dos tiempos""","Animazione ""a due tempi""","Animação ""em dois tempos"""
+Yes,Tak,Ja,Ja,Oui,Sí,Sì,Sim
+No,Nie,Nein,Nee,Non,No,No,Não
+Pad Vibration,Wibracje pada,Controller-Vibration,Controllertrilling,Vibration du pad,Vibración del mando,Vibrazione del pad,Vibração do controle
+"Controls: move – arrows/left stick, action – Enter/A, menu/back – Esc/B.","Sterowanie: ruch – strzałki/lewa gałka, akcja – Enter/A, menu/wstecz – Esc/B.","Steuerung: Bewegen – Pfeiltasten/linker Stick, Aktion – Enter/A, Menü/Zurück – Esc/B.","Besturing: bewegen – pijltjes/linker stick, actie – Enter/A, menu/terug – Esc/B.","Contrôles : déplacement – flèches/stick gauche, action – Entrée/A, menu/retour – Échap/B.","Controles: mover – flechas/stick izquierdo, acción – Enter/A, menú/atrás – Esc/B.","Comandi: movimento – freccette/levetta sinistra, azione – Invio/A, menu/indietro – Esc/B.","Controles: mover – setas/analógico esquerdo, ação – Enter/A, menu/voltar – Esc/B."
+Reset to Defaults,Przywróć domyślne,Auf Standard zurücksetzen,Standaardwaarden herstellen,Réinitialiser,Restablecer valores predeterminados,Ripristina predefiniti,Restaurar padrões
+Arrows/Pad – select  ·  Enter/A – confirm  ·  Esc/B – back,Strzałki / pad – wybór  ·  Enter / A – zatwierdź  ·  Esc / B – wstecz,Pfeiltasten/Pad – auswählen  ·  Enter/A – bestätigen  ·  Esc/B – zurück,Pijltjes/pad – selecteren  ·  Enter/A – bevestigen  ·  Esc/B – terug,Flèches/pad – sélection  ·  Entrée/A – valider  ·  Échap/B – retour,Flechas/mando – seleccionar  ·  Enter/A – confirmar  ·  Esc/B – atrás,Freccette/pad – seleziona  ·  Invio/A – conferma  ·  Esc/B – indietro,Setas/controle – selecionar  ·  Enter/A – confirmar  ·  Esc/B – voltar
+Match: %s,Mecz: %s,Spiel: %s,Wedstrijd: %s,Match : %s,Partido: %s,Partita: %s,Partida: %s
+"This mini-game's gameplay is still being built in Godot.
+For now, only the HTML prototype was playable.","Rozgrywka tej mini gierki jest w budowie w Godocie.
+Na razie tylko prototyp HTML był grywalny.","Das Gameplay dieses Minispiels wird noch in Godot gebaut.
+Bisher war nur der HTML-Prototyp spielbar.","De gameplay van dit minispel wordt nog gebouwd in Godot.
+Tot nu toe was alleen het HTML-prototype speelbaar.","Le gameplay de ce mini-jeu est encore en construction dans Godot.
+Pour l'instant, seul le prototype HTML était jouable.","La jugabilidad de este minijuego todavía se está construyendo en Godot.
+Por ahora, solo el prototipo HTML era jugable.","Il gameplay di questo minigioco è ancora in costruzione in Godot.
+Per ora, solo il prototipo HTML era giocabile.","A jogabilidade deste minijogo ainda está sendo construída no Godot.
+Por agora, apenas o protótipo HTML era jogável."
+‹ Back to Menu,‹ Wróć do menu,‹ Zurück zum Menü,‹ Terug naar menu,‹ Retour au menu,‹ Volver al menú,‹ Torna al menu,‹ Voltar ao menu
