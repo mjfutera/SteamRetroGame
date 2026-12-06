@@ -157,7 +157,6 @@ func _maybe_decorate_wall(parent: Node3D, center: Vector3, size: Vector3) -> voi
 	var label := Label3D.new()
 	var label_pos := center + offset
 	label_pos.y = wall_height * 0.5 + randf_range(-0.4, 0.4)
-	label.position = label_pos
 	label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	label.double_sided = true
 	label.pixel_size = 0.01
@@ -174,10 +173,11 @@ func _maybe_decorate_wall(parent: Node3D, center: Vector3, size: Vector3) -> voi
 		label.modulate = Color(0.92, 0.92, 0.88)
 		label.font_size = 26
 
-	# Face the label out of the wall so it reads right-side up from the
-	# corridor (Label3D's readable side is its local +Z, so aim -Z the
-	# other way).
-	label.look_at(label.position - normal, Vector3.UP)
+	# Set position + orientation together via look_at_from_position: plain
+	# look_at() needs the node already in the tree to read a valid global
+	# transform, which it isn't yet here (this was the bug behind walls
+	# looking rotated 90 degrees into the wall instead of flat against it).
+	label.look_at_from_position(label_pos, label_pos - normal, Vector3.UP)
 	if is_graffiti:
 		label.rotate_object_local(Vector3.FORWARD, randf_range(-0.15, 0.15))
 
