@@ -1,0 +1,21 @@
+# Godot 4 editor cache & imported assets
+.godot/
+.import/
+
+# Export presets can contain local keystore/SDK paths and secrets
+export_presets.cfg
+
+# Builds
+builds/
+*.exe
+*.pck
+*.apk
+*.aab
+
+# Mono / .NET (only if C# is added later)
+.mono/
+data_*/
+
+# OS
+.DS_Store
+Thumbs.db
